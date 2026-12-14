@@ -32,7 +32,7 @@ end
 function InputCoolantCell(slot)
     local all = transposer_getAllStacks(inputSide).getAll()
     for i, j in pairs(all) do
-        if j.name and j.name == itemCoolantCell then
+        if j.name and j.name == itemCoolantCell and j.damage < tooHighDamage then
             transposer_transferItem(inputSide, reactorSide, 1, i+1, slot)
             return true
         end
