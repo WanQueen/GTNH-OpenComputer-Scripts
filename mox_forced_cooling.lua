@@ -57,7 +57,9 @@ function IsItemChange()
             while computer_uptime() - t < 1.0 do
                 SetRedstoneSignal(false)
             end
-            transposer_transferItem(reactorSide, outputSide, 1, i+1, slotOutput)
+            if (transposer_transferItem(reactorSide, outputSide, 1, i+1, slotOutput) == 0) then 
+                error("Can't transfer CoolantCell out!")
+            end
             if not InputCoolantCell(i+1) then
                 error("Not Enough CoolantCell to change")
             end
